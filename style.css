@@ -74,6 +74,11 @@ main, .nav { position: relative; z-index: 2; }
 .hero-title, .contact-title { font-family: var(--display); font-weight: 900; font-size: clamp(44px, 8.6vw, 140px); line-height: .95; text-transform: uppercase; letter-spacing: -.02em; }
 .line { display: block; overflow: hidden; padding-bottom: .06em; }
 .word { display: inline-block; will-change: transform; }
+
+.hero-pillars { list-style: none; display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; padding: 0; }
+.hero-pillars li { display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255, 138, 0, .35); background: rgba(255, 138, 0, .08); backdrop-filter: blur(8px); font-family: var(--display); font-size: clamp(11px, 1vw, 13px); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #fff; }
+.pillar-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 8px var(--orange); }
+
 .hero-sub { max-width: 520px; margin-top: 34px; font-size: clamp(16px, 1.4vw, 20px); color: #bdb9c6; line-height: 1.6; font-weight: 300; }
 .hero-actions { display: flex; gap: 16px; margin-top: 44px; flex-wrap: wrap; }
 .scroll-hint { position: absolute; bottom: 40px; left: 7vw; display: flex; align-items: center; gap: 14px; font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--muted); }

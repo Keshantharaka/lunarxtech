@@ -43,17 +43,14 @@ const SERVICES = [
 ];
 
 const PROJECTS = [
+  { name: '2-SM Auto Care', url: 'https://2smautocare.com', img: '2smautocare.jpg', desc: "Every detail, every drive: a sleek, high-converting automotive detailing and service website built for Athurugiriya's premier auto care center.", tags: ['Automotive', 'Web Development', 'Athurugiriya'] },
+  { name: 'Ask The Ocean', url: 'https://asktheocean.com/', img: 'asktheocean.jpg', desc: 'Fashion made in love with nature: an editorial e-commerce experience for authentic Sri Lankan linen, cotton and coastal wear.', tags: ['E-Commerce', 'Fashion', 'Sri Lanka'] },
   { name: "Edi's Kitchen", url: 'https://ediskitchen.com.au/', img: 'ediskitchen.jpg', desc: "Sri Lankan stories, shared in Adelaide: an elegant fine-dining website for Chef Edi's AGFG-recommended restaurant.", tags: ['Restaurant', 'Hospitality', 'Australia'] },
   { name: 'Planzo', url: 'https://planzo.lk/', img: 'planzo.jpg', desc: 'Everything you need to build, under one roof: complete design and construction solutions, from survey to structure.', tags: ['Construction', 'Corporate', 'Sri Lanka'] },
   { name: '24shutters', url: 'https://24shutters.framer.website/', img: '24shutters.jpg', desc: 'A cinematic portfolio for a film, photography and branding collective of filmmakers, writers and creatives.', tags: ['Framer', 'Portfolio', 'Film'] },
   { name: 'NelFarms', url: 'https://sure-consistency-949479.framer.app/', img: 'nelfarms.jpg', desc: 'A fresh, appetising brand site for a farm-egg producer, with products, a sustainability story and recipes.', tags: ['Framer', 'FMCG', 'Brand Site'] },
-  { name: 'Dawn', url: 'https://dawnsetdraft.framer.website/', img: 'dawn.jpg', desc: 'A bold, editorial website for a marketing and PR agency.', tags: ['Framer', 'Agency', 'Editorial'] },
   { name: 'Ghaf Labs', url: 'https://ghaflabs.ae/', img: 'ghaflabs.jpg', desc: 'A boutique blockchain advisory helping Web3 companies expand into the MENA region. UAE.', tags: ['Web3', 'Corporate', 'UAE'] },
-  { name: 'AES Lanka', url: 'https://aeslanka.com/', img: 'aeslanka.jpg', desc: 'Aeronautical engineering services: a corporate site for a reliable aviation solutions partner, covering ground handling and LiDAR.', tags: ['Aviation', 'Corporate', 'Sri Lanka'] },
-  { name: 'CNG Exports', url: 'https://cngexport.com/', img: 'cngexport.jpg', desc: 'The goodness of Ceylon, shared with the world: premium coconut products, spices and tropical fruits.', tags: ['Export', 'E-catalogue', 'Sri Lanka'] },
-  { name: 'Auratex Scientific', url: 'https://auratexscientific.com/', img: 'auratex.jpg', desc: 'Premium textile materials and garment accessories, plus scientific testing and food processing technology.', tags: ['Textiles', 'Corporate', 'Sri Lanka'] },
-  { name: 'Fibonacci Productions', url: 'https://fibonacciproductions.com.au/', img: 'fibonacci.jpg', desc: 'A video production studio inspired by the golden ratio, capturing the ordinary world in extraordinary frames.', tags: ['Video', 'Creative', 'Australia'] },
-  { name: 'AutoCruze', url: 'https://autocruze.com.au/', img: 'autocruze.jpg', desc: "Adelaide's highest-rated mobile auto electricians for 12V/24V repairs, dash cam installs and vehicle tech.", tags: ['Automotive', 'Local SEO', 'Australia'] }
+  { name: 'Fibonacci Productions', url: 'https://fibonacciproductions.com.au/', img: 'fibonacci.jpg', desc: 'A video production studio inspired by the golden ratio, capturing the ordinary world in extraordinary frames.', tags: ['Video', 'Creative', 'Australia'] }
 ];
 
 const SOCIAL = [
@@ -539,3 +536,23 @@ function intro() {
 }
 if (document.readyState === 'complete') setTimeout(intro, 600);
 else window.addEventListener('load', () => setTimeout(intro, 400));
+
+
+/* =========================================================
+   GOOGLE ANALYTICS 4 (GA4) CUSTOM EVENT TRACKING
+   ========================================================= */
+document.addEventListener('click', (e) => {
+  if (typeof window.gtag !== 'function') return;
+  const waLink = e.target.closest('[data-wa]');
+  if (waLink) {
+    window.gtag('event', 'whatsapp_click', { event_category: 'lead', event_label: 'WhatsApp CTA' });
+  }
+  const telLink = e.target.closest('[data-tel]');
+  if (telLink) {
+    window.gtag('event', 'phone_click', { event_category: 'lead', event_label: 'Phone CTA' });
+  }
+  const workCard = e.target.closest('#workTrack a');
+  if (workCard) {
+    window.gtag('event', 'portfolio_click', { event_category: 'engagement', event_label: workCard.href });
+  }
+});
