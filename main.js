@@ -53,6 +53,16 @@ const PROJECTS = [
   { name: 'Fibonacci Productions', url: 'https://fibonacciproductions.com.au/', img: 'fibonacci.jpg', desc: 'A video production studio inspired by the golden ratio, capturing the ordinary world in extraordinary frames.', tags: ['Video', 'Creative', 'Australia'] }
 ];
 
+
+const ONGOING_PROJECTS = [
+  { name: 'Come Visit Sri Lanka', url: 'https://comevisitsrilanka.netlify.app/', img: 'comevisitsrilanka.jpg', desc: 'Private tours, curated itineraries, and authentic island journeys across Sri Lanka with an interactive trip planner.', tags: ['Tourism', 'Web App', 'Sri Lanka'] },
+  { name: 'Laser Mobile', url: 'https://lasermobile.netlify.app/', img: 'lasermobile.jpg', desc: 'Interactive 3D showcase and comparison storefront for brand-new genuine smartphones in Colombo.', tags: ['E-Commerce', '3D UI', 'Colombo'] },
+  { name: 'Fresco Fragrances', url: 'https://frescofragrance.netlify.app/', img: 'frescofragrance.jpg', desc: 'Luxury debut e-commerce experience for Sensation V1 Eau de Parfum with editorial storytelling and scent notes.', tags: ['Luxury', 'E-Commerce', 'Australia'] },
+  { name: 'Take Flyte', url: 'https://takeflyte.netlify.app/', img: 'takeflyte.jpg', desc: 'High-energy artist website for a Sri Lankan progressive house DJ featuring live audio playback, events, and bookings.', tags: ['Music', 'Interactive', 'Colombo'] },
+  { name: 'SANRAY Heaven Care', url: 'https://sanrayheaven.netlify.app/', img: 'sanrayheaven.jpg', desc: 'WCAG-compliant Australian NDIS disability support platform with personalised care plans and enquiry tools.', tags: ['NDIS', 'Accessibility', 'Australia'] },
+  { name: 'PV Parts Heaven', url: 'https://pvpartsheaven.netlify.app/', img: 'pvpartsheaven.jpg', desc: 'Interactive automotive parts explorer with clickable vehicle hotspots, VIN/OEM search, and fitment filtering.', tags: ['Automotive', 'Interactive', 'E-Commerce'] }
+];
+
 const SOCIAL = [
   { name: "Edi's Kitchen", platform: 'facebook', url: 'https://www.facebook.com/EDI.kitchen', desc: 'Restaurant storytelling, food content and local campaigns in Adelaide.' },
   { name: 'AutoCruze Adelaide', platform: 'facebook', url: 'https://www.facebook.com/AutoCruzeAdelaide/', desc: 'Lead-focused content and local awareness for a mobile auto electrician.' },
@@ -93,6 +103,21 @@ document.getElementById('workTrack').innerHTML = PROJECTS.map((p, i) => `
       <div class="project-idx">${pad(i + 1)} / ${pad(PROJECTS.length)}</div>
     </div>
   </div>`).join('');
+
+
+document.getElementById('ongoingGrid').innerHTML = ONGOING_PROJECTS.map(p => `
+  <a class="ongoing-card tilt" href="${p.url}" target="_blank" rel="noopener">
+    <div class="ongoing-thumb">
+      <img src="assets/shots/${p.img}" alt="${p.name} preview" loading="lazy" />
+      <span class="ongoing-badge"><i></i>In Progress</span>
+      <span class="ongoing-visit">↗</span>
+    </div>
+    <div class="ongoing-body">
+      <h3>${p.name}</h3>
+      <p>${p.desc}</p>
+      <div class="ongoing-tags">${p.tags.map(t => '<span>' + t + '</span>').join('')}</div>
+    </div>
+  </a>`).join('');
 
 document.getElementById('socialGrid').innerHTML = SOCIAL.map(s => `
   <a class="social-card tilt" href="${s.url}" target="_blank" rel="noopener" style="--c:${PLATFORM[s.platform].color}">
@@ -438,6 +463,7 @@ gsap.from('.stat', { y: 60, opacity: 0, stagger: 0.12, duration: 1, ease: 'power
 // Services & social cards fly in in 3D
 gsap.from('.service', { y: 120, rotateX: -35, z: -200, opacity: 0, stagger: 0.1, duration: 1.3, ease: 'expo.out', transformOrigin: '50% 100%',
   scrollTrigger: { trigger: '.services-grid', start: 'top 85%' } });
+gsap.from('.ongoing-card', { y: 90, rotateX: -20, opacity: 0, stagger: 0.08, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: '.ongoing-grid', start: 'top 85%' } });
 gsap.from('.social-card', { y: 100, rotateY: 25, z: -150, opacity: 0, stagger: 0.08, duration: 1.2, ease: 'expo.out',
   scrollTrigger: { trigger: '.social-grid', start: 'top 85%' } });
 
@@ -550,6 +576,10 @@ document.addEventListener('click', (e) => {
   const telLink = e.target.closest('[data-tel]');
   if (telLink) {
     window.gtag('event', 'phone_click', { event_category: 'lead', event_label: 'Phone CTA' });
+  }
+  const ongoingCard = e.target.closest('#ongoingGrid a');
+  if (ongoingCard) {
+    window.gtag('event', 'ongoing_project_click', { event_category: 'engagement', event_label: ongoingCard.href });
   }
   const workCard = e.target.closest('#workTrack a');
   if (workCard) {
