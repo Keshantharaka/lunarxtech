@@ -177,6 +177,19 @@ main, .nav { position: relative; z-index: 2; }
 .social-link i { font-style: normal; transition: transform .3s; }
 .social-card:hover .social-link i { transform: translateX(6px); }
 
+
+.about-pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 70px; }
+.about-pillar { padding: 30px 28px; border-radius: 20px; border: 1px solid var(--line); background: var(--glass); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.about-pillar h3 { font-family: var(--display); font-size: 17px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--orange); margin-bottom: 12px; }
+.about-pillar p { color: #aaa6b4; font-size: 15px; line-height: 1.65; }
+
+.faq-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 64px; }
+.faq-item { padding: 32px 30px; border-radius: 22px; border: 1px solid var(--line); background: var(--glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); transition: border-color .35s; }
+.faq-item:hover { border-color: rgba(249,169,59,.45); }
+.faq-item h3 { font-family: var(--display); font-size: 18px; font-weight: 700; line-height: 1.35; color: var(--fg); margin-bottom: 14px; }
+.faq-item p { color: #a8a4b2; font-size: 15px; line-height: 1.72; }
+@media (max-width: 900px) { .about-pillars, .faq-grid { grid-template-columns: 1fr; } }
+
 .contact { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
 .contact-sub { max-width: 520px; margin: 34px 0 50px; color: #bdb9c6; font-size: 19px; line-height: 1.6; }
 .contact-info { display: grid; grid-template-columns: repeat(4, auto); gap: 80px; margin-top: 90px; }
